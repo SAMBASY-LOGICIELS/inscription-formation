@@ -54,7 +54,6 @@
 </div>
 
 <script>
-  //https://script.google.com/macros/s/AKfycbx4SxB9zniNv8fBWssLLY_uR2ZHN53CBD4B055e5y_ao9RFCHiH_ddyXh6tzM9US75f/exec
   const GOOGLE_SCRIPT_URL = https://script.google.com/macros/s/AKfycbx4SxB9zniNv8fBWssLLY_uR2ZHN53CBD4B055e5y_ao9RFCHiH_ddyXh6tzM9US75f/exec;
 
   document.getElementById("inscriptionForm").addEventListener("submit", async function(e) {
@@ -77,12 +76,15 @@
     try {
       const response = await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
+        redirect: "follow",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
         body: JSON.stringify(data)
       });
       const result = await response.json();
 
       if (result.success) {
-        // Redirection automatique vers l'écran de paiement Wave / OM
         window.location.href = result.payment_url;
       } else {
         status.textContent = "Erreur : " + result.message;
